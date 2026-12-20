@@ -9,6 +9,7 @@ import { MOTION, prefersStill } from "@/lib/motion";
 import { Beams, Smoke } from "./Atmosphere";
 import Company from "./Company";
 import EventLogo from "./EventLogo";
+import ScrollCue from "./ScrollCue";
 
 export default function Hero({ assets, opened }: { assets: EventAssets; opened: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -105,16 +106,7 @@ export default function Hero({ assets, opened }: { assets: EventAssets; opened: 
         <p className="hero-line">{EVENT.time}</p>
         <p className="hero-line">{EVENT.venue}</p>
       </div>
-      <button type="button" className="scroll-cue" aria-label="Scroll down" onClick={next}>
-        <span className="cue-in" aria-hidden>
-          <span className="cue-text">Scroll Down</span>
-          <svg className="cue-arrows" viewBox="0 0 32 40">
-            <path d="M6 4l10 8 10-8" />
-            <path d="M6 15l10 8 10-8" />
-            <path d="M6 26l10 8 10-8" />
-          </svg>
-        </span>
-      </button>
+      <ScrollCue text="Scroll Down" onNext={next} />
     </section>
   );
 }

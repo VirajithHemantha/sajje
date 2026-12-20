@@ -4,11 +4,12 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { LEAD, TROUPES } from "@/lib/artists";
-import { MOTION, STILL } from "@/lib/motion";
+import { MOTION, STILL, prefersStill } from "@/lib/motion";
 import { Smoke } from "./Atmosphere";
 import Company from "./Company";
 import Heading from "./Heading";
 import Instruments, { INSTRUMENTS } from "./Instruments";
+import ScrollCue from "./ScrollCue";
 import SoundWaves from "./SoundWaves";
 
 function Caption({ name, role }: { name?: string; role?: string }) {
@@ -31,6 +32,14 @@ export default function Artists() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
+
+      // The cue stays through the whole held scene, its line filling, and bows out when everyone is on stage.
+      gsap
+        .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top 40%", end: "bottom bottom", scrub: true } })
+        .fromTo(".cue-progress i", { scaleX: 0 }, { scaleX: 1, duration: 0.93 }, 0)
+        .fromTo(".scroll-cue", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.02)
+        .to(".scroll-cue", { autoAlpha: 0, duration: 0.04 }, 0.93)
+        .to({}, { duration: 0.03 }, 0.97);
 
       mm.add(MOTION, () => {
         const tl = gsap.timeline({
@@ -127,6 +136,8 @@ export default function Artists() {
     { scope: root },
   );
 
+  const next = () => scrollBy({ top: innerHeight * 0.9, behavior: prefersStill() ? "auto" : "smooth" });
+
   return (
     <section ref={root} className="artists">
       <div className="artists-pin">
@@ -163,6 +174,7 @@ export default function Artists() {
         </div>
         <Smoke className="low" />
         <Heading className="artists-heading">THE SOULS BEHIND THE MUSIC</Heading>
+        <ScrollCue text="Keep Scrolling" onNext={next} progress />
       </div>
     </section>
   );
