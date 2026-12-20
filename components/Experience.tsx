@@ -27,7 +27,7 @@ export default function Experience({ assets }: { assets: EventAssets }) {
   useEffect(() => {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
-    const s = new Score("/audio/theme.m4a", setSound);
+    const s = new Score("/audio/song.m4a", setSound);
     score.current = s;
     const vis = () => s.setHidden(document.hidden);
     document.addEventListener("visibilitychange", vis);

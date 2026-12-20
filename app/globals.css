@@ -85,17 +85,24 @@ img { user-select: none; }
 /* ---------- 02 hero */
 .hero { height: 100svh; min-height: 600px; }
 .hero .l-back { inset: -4% -2% 0; }
-.hero-cast { position: absolute; inset: 31svh 0 28svh; }
+.hero-cast { position: absolute; inset: 31svh 0 30svh; }
 .hero-veil { position: absolute; inset: 0; background: linear-gradient(rgb(16 9 5 / .4), transparent 20%), linear-gradient(transparent 56%, rgb(16 9 5 / .8) 72%, var(--color-midnight) 97%); }
 .hero .beams { opacity: .55; }
 .hero-logo { position: absolute; top: max(5svh, env(safe-area-inset-top)); left: 50%; width: min(70vw, 560px); height: 27svh; translate: -50% 0; }
-.hero-copy { position: absolute; inset-inline: 1.25rem; bottom: max(9.5svh, 4.6rem); text-align: center; }
+.hero-copy { position: absolute; inset-inline: 1.25rem; bottom: max(11.4svh, 5.7rem); text-align: center; }
 .hero-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.65rem, 7.2vw, 2.9rem); line-height: 1.15; padding-bottom: .12em; }
 .hero-date { font-size: clamp(1.5rem, 6.9vw, 2.9rem); letter-spacing: .05em; text-transform: uppercase; margin-top: .3rem; }
 .hero-line { font-size: clamp(1rem, 4.1vw, 1.3rem); letter-spacing: .1em; text-transform: uppercase; margin-top: .4rem; }
-.scroll-cue { position: absolute; bottom: 1.2rem; left: 50%; width: 1px; height: 2.8rem; background: rgb(221 164 56 / .25); overflow: hidden; }
-.scroll-cue i { position: absolute; inset: 0; background: linear-gradient(transparent, #ffe6ba, transparent); animation: cue 2.8s ease-in-out infinite; }
-@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+/* Invites the guest onward. */
+.scroll-cue { position: absolute; z-index: 3; bottom: 0; left: 50%; width: 13rem; height: 5rem; margin-left: -6.5rem; padding: 0; background: none; border: 0; cursor: pointer; color: var(--color-champagne); }
+.cue-in { position: absolute; inset: 0; display: block; animation: beckon 2.6s ease-in-out infinite; }
+.cue-text { position: absolute; inset: .55rem 0 auto; text-align: center; font-size: 1rem; line-height: 1; letter-spacing: .16em; margin-right: -.16em; text-transform: uppercase; text-shadow: 0 0 8px #0d0704, 0 0 3px #0d0704; }
+.cue-arrows { position: absolute; top: 1.95rem; left: 50%; width: 2rem; margin-left: -1rem; fill: none; stroke: #ffe6ba; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #dda438); }
+.cue-arrows path { animation: cascade 1.6s ease-in-out infinite; }
+.cue-arrows path:nth-child(2) { animation-delay: .2s; }
+.cue-arrows path:nth-child(3) { animation-delay: .4s; }
+@keyframes beckon { 0%, 100% { transform: translateY(7px); } 50% { transform: none; } }
+@keyframes cascade { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
 
 .company { position: absolute; inset: 0; width: min(100%, 78svh); margin-inline: auto; }
 .co { position: absolute; }
@@ -213,7 +220,7 @@ img { user-select: none; }
   .gram { --w: max(59.2svh, 430px); }
   .gram-heading.heading { max-width: 8.6em; }
   .heading, .artists-heading { max-width: none; }
-  .hero-cast { inset: 28svh 0 24svh; }
+  .hero-cast { inset: 28svh 0 26svh; }
   .hero-title { font-size: 2.4rem; }
   .hero-date { font-size: 2.5rem; }
   .hero-veil { background: linear-gradient(transparent 46%, rgb(16 9 5 / .82) 70%, var(--color-midnight) 94%); }
@@ -231,7 +238,7 @@ img { user-select: none; }
   .opening-waves { top: 32%; }
   .finale-logo { height: 33svh; }
   .vow { font-size: clamp(2rem, 7.4svh, 4.2rem); }
-  .hero-copy { bottom: 8.5svh; }
+  .hero-copy { bottom: max(11.4svh, 5.7rem); }
   .act { top: 17svh; }
   .body { height: 66svh; }
 }

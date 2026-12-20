@@ -25,4 +25,4 @@ Until a venue file exists, an illustrated lakeside is shown.
 ## Other settings
 
 - Event details, start time and map link: `lib/event.ts`
-- Music: `public/audio/theme.m4a`, an original synthesised piece. If you replace it, set `LOOP` in `lib/score.ts` to the new loop length in seconds.
+- Music: `public/audio/song.m4a`, the supplied song trimmed to a 19-bar loop with a crossfaded seam. If you replace it, set `LOOP` in `lib/score.ts` to the new loop length in seconds.

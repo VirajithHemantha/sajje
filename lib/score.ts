@@ -1,7 +1,7 @@
 export type SoundState = "idle" | "on" | "off";
 
-/** Length of the composed loop in seconds. The file carries a little extra so the seam is inaudible. */
-const LOOP = 42.857;
+/** Length of the song loop (19 bars) in seconds. The file carries a little extra so the seam is inaudible. */
+const LOOP = 41.457;
 const LEAD = 0.08;
 
 /** Background score on Web Audio: sample-accurate looping and smooth fades. */

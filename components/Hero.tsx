@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import type { EventAssets } from "@/lib/assets";
 import { EVENT } from "@/lib/event";
-import { MOTION } from "@/lib/motion";
+import { MOTION, prefersStill } from "@/lib/motion";
 import { Beams, Smoke } from "./Atmosphere";
 import Company from "./Company";
 import EventLogo from "./EventLogo";
@@ -24,6 +24,7 @@ export default function Hero({ assets, opened }: { assets: EventAssets; opened: 
         gsap.to(".co-lead", { yPercent: 7, ease: "none", scrollTrigger: st });
         gsap.to(".co-band, .co-seniors", { yPercent: -7, ease: "none", scrollTrigger: st });
         gsap.to(".hero-copy", { yPercent: -60, opacity: 0, ease: "none", scrollTrigger: { ...st, end: "60% top" } });
+        gsap.to(".cue-in", { opacity: 0, ease: "none", scrollTrigger: { ...st, end: "22% top" } });
         gsap.to(".hero-logo", { yPercent: -50, opacity: 0, ease: "none", scrollTrigger: { ...st, end: "70% top" } });
       });
       mm.add(`${MOTION} and (hover: hover)`, () => {
@@ -70,6 +71,9 @@ export default function Hero({ assets, opened }: { assets: EventAssets; opened: 
     { scope: root, dependencies: [opened], revertOnUpdate: true },
   );
 
+  const next = () =>
+    root.current?.nextElementSibling?.scrollIntoView({ behavior: prefersStill() ? "auto" : "smooth" });
+
   return (
     <section ref={root} className="scene hero">
       <div className="l-back layer">
@@ -101,9 +105,16 @@ export default function Hero({ assets, opened }: { assets: EventAssets; opened: 
         <p className="hero-line">{EVENT.time}</p>
         <p className="hero-line">{EVENT.venue}</p>
       </div>
-      <div className="scroll-cue" aria-hidden>
-        <i />
-      </div>
+      <button type="button" className="scroll-cue" aria-label="Scroll down" onClick={next}>
+        <span className="cue-in" aria-hidden>
+          <span className="cue-text">Scroll Down</span>
+          <svg className="cue-arrows" viewBox="0 0 32 40">
+            <path d="M6 4l10 8 10-8" />
+            <path d="M6 15l10 8 10-8" />
+            <path d="M6 26l10 8 10-8" />
+          </svg>
+        </span>
+      </button>
     </section>
   );
 }
