@@ -22,7 +22,10 @@ Raster images can be `.webp`, `.avif` or `.png`; logos can also be `.svg`.
 
 Until a venue file exists, an illustrated lakeside is shown.
 
+Phones load smaller copies named `*-m.webp`. After replacing a cast or stage picture, run
+`python scripts/phone-images.py` to remake them, or phones will keep showing the old one.
+
 ## Other settings
 
-- Event details, start time and map link: `lib/event.ts`
+- Event details, start time, map link, ticket price, ticket form and contacts: `lib/event.ts`
 - Music: `public/audio/song.m4a`, the supplied song trimmed to a 19-bar loop with a crossfaded seam. If you replace it, set `LOOP` in `lib/score.ts` to the new loop length in seconds.

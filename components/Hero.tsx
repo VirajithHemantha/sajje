@@ -9,6 +9,7 @@ import { MOTION, prefersStill } from "@/lib/motion";
 import { Beams, Smoke } from "./Atmosphere";
 import Company from "./Company";
 import EventLogo from "./EventLogo";
+import Pic from "./Pic";
 import ScrollCue from "./ScrollCue";
 
 export default function Hero({ assets, opened }: { assets: EventAssets; opened: boolean }) {
@@ -79,10 +80,7 @@ export default function Hero({ assets, opened }: { assets: EventAssets; opened: 
     <section ref={root} className="scene hero">
       <div className="l-back layer">
         <div className="px-back layer">
-          <picture>
-            <source media="(min-aspect-ratio: 1/1)" srcSet="/stage/set-l.webp" />
-            <img className="cover" src="/stage/set-p.webp" alt="" />
-          </picture>
+          <Pic className="cover" src="/stage/set-p.webp" wide="/stage/set-l.webp" fetchPriority="low" />
         </div>
       </div>
       <div className="l-light layer">

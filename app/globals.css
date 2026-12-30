@@ -18,6 +18,7 @@ body { font-variant-numeric: lining-nums; background: var(--color-midnight); col
 ::selection { background: var(--color-amber); color: var(--color-champagne); }
 :focus-visible { outline: 1px solid var(--color-champagne); outline-offset: 6px; }
 img { user-select: none; }
+picture { display: contents; }
 
 /* ---------- shared */
 .scene { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
@@ -111,7 +112,7 @@ img { user-select: none; }
 .co img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .co-lead { inset: 0 8% 8%; }
 .co-lead img { filter: drop-shadow(0 0 22px rgb(221 164 56 / .4)); -webkit-mask-image: linear-gradient(#000 58%, rgb(0 0 0 / .25) 96%); mask-image: linear-gradient(#000 58%, rgb(0 0 0 / .25) 96%); }
-.co-band { left: 0; bottom: 0; width: 52%; }
+.co-band { left: -3%; bottom: 0; width: 61%; }
 .co-seniors { right: -3%; bottom: 0; width: 57%; }
 .co-band img, .co-seniors img { height: auto; filter: drop-shadow(0 0 12px rgb(16 9 5 / .85)); }
 
@@ -123,7 +124,7 @@ img { user-select: none; }
 .gram { --w: min(100vw, 62svh); position: relative; width: var(--w); aspect-ratio: 965 / 1630; container-type: size; }
 .gram > * { position: absolute; }
 /* The plate reaches past the frame on every side and melts into shadow, so no edge ever shows. */
-.gram-plate { left: -53.886%; top: -18.405%; width: 207.77%; height: 122.7%; max-width: none; }
+.gram-plate { position: absolute; left: -53.886%; top: -18.405%; width: 207.77%; height: 122.7%; max-width: none; }
 .waves.gram-waves { left: 50%; top: 66%; width: 100vw; height: 11.5%; margin-left: -50vw; opacity: .75; mix-blend-mode: screen; }
 .gram-halo { left: 0; top: 22%; width: 97.2%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, transparent 88%, rgb(255 196 96 / .5) 93%, transparent); mix-blend-mode: screen; animation: halo 3.4s ease-in-out infinite alternate; }
 @keyframes halo { from { opacity: .12; } to { opacity: .75; } }
@@ -159,13 +160,20 @@ img { user-select: none; }
 .artists { position: relative; height: 1140svh; }
 .artists-pin { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
 .wash { position: absolute; inset: 0 -30%; background: radial-gradient(38% 52% at 50% 58%, rgb(168 90 22 / .62), rgb(56 32 15 / .4) 55%, transparent); }
-.ghost { position: absolute; height: 92%; width: auto; max-width: none; left: 50%; top: 10%; translate: -50% 0; rotate: 16deg; opacity: .09; }
+/* The band's instruments, barely there in the dark behind the artists. */
+.ghosts { position: absolute; inset: 0; width: min(100%, 150svh); margin-inline: auto; opacity: .13; }
+.ghosts img { position: absolute; width: auto; max-width: none; }
+.gh-guitar { height: 62%; left: -4%; top: 15%; rotate: -14deg; }
+.gh-violin { height: 48%; right: -6%; top: 16%; rotate: 14deg; }
+.gh-congas { height: 40%; right: -8%; bottom: 3%; }
+.gh-tabla { height: 24%; left: -8%; bottom: 3%; }
 .solo-beam { position: absolute; left: 50%; top: -6%; width: min(150vw, 1100px); height: 100%; transform-origin: 50% 0; mix-blend-mode: screen; background: radial-gradient(70% 100% at 50% 0, rgb(255 226 170 / .75), rgb(221 164 56 / .24) 48%, transparent 95%); -webkit-mask-image: conic-gradient(from 180deg at 50% 0, #000 0deg, transparent 16deg 344deg, #000 360deg); mask-image: conic-gradient(from 180deg at 50% 0, #000 0deg, transparent 16deg 344deg, #000 360deg); }
 .artists-waves { top: 36%; height: 34%; opacity: .75; }
 .pool { position: absolute; left: 50%; bottom: 5%; width: min(92vw, 720px); height: 13svh; translate: -50% 0; background: radial-gradient(closest-side, rgb(255 214 140 / .5), rgb(168 90 22 / .22) 60%, transparent); }
 .act { position: absolute; inset: 24svh 0 0; visibility: hidden; opacity: 0; }
-.body { position: absolute; left: 50%; bottom: 11svh; height: 58svh; translate: -50% 0; transform-origin: 50% 100%; }
-.act-lead .body { height: auto; width: min(94vw, 54svh); }
+/* Centred by margin, not translate: GSAP owns the transform and would drop the offset. */
+.body { --h: 58svh; position: absolute; left: 50%; bottom: 11svh; height: var(--h); margin-left: calc(var(--h) * var(--ar, 1) / -2); transform-origin: 50% 100%; }
+.act-lead .body { height: auto; width: min(94vw, 54svh); margin-left: calc(min(94vw, 54svh) / -2); }
 .body img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .body .dim { filter: brightness(.2) sepia(.35); }
 .body .lit { --x: 50%; --y: 30%; --r: 34; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * .5%), transparent calc(var(--r) * 1%)); mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * .5%), transparent calc(var(--r) * 1%)); }
@@ -195,7 +203,19 @@ img { user-select: none; }
 .venue-when { margin: .7rem 0 1.5rem; font-size: clamp(1.05rem, 4.3vw, 1.35rem); line-height: 1.5; letter-spacing: .04em; text-shadow: 0 0 20px #100905; }
 .byob { width: 4.6rem; height: auto; margin-top: 1.3rem; }
 
-/* ---------- 06 finale */
+/* ---------- 06 tickets */
+.tickets { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5.5rem 1.25rem; text-align: center; }
+.tickets-back { position: absolute; inset: 0; z-index: -1; background: radial-gradient(75% 46% at 50% 48%, rgb(122 62 14 / .42), rgb(56 32 15 / .2) 58%, transparent); }
+.tickets .beams { opacity: .5; z-index: -1; }
+.tickets-price { margin-top: 2.4rem; font-family: var(--font-numerals), serif; font-size: clamp(2.7rem, 12.5vw, 4.8rem); line-height: 1.2; }
+.tickets-note { margin: .5rem 0 2rem; font-size: clamp(1.05rem, 4.3vw, 1.35rem); letter-spacing: .04em; }
+.tickets-ask { margin-top: 3.4rem; font-family: var(--font-serif); font-style: italic; font-size: 1.45rem; }
+.tickets-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.6rem; margin-top: .7rem; }
+.tickets-contacts a { display: grid; gap: .2rem; padding: .5rem; font-size: 1.2rem; letter-spacing: .04em; }
+.tickets-contacts span { font-size: 1.05rem; }
+.ticket-link { position: fixed; z-index: 45; top: max(1rem, env(safe-area-inset-top)); left: 1rem; min-height: 44px; display: flex; align-items: center; padding: 0 1rem; font-size: .95rem; letter-spacing: .06em; color: var(--color-champagne); border: 1px solid #dda438; border-radius: 2px; background: rgb(21 12 6 / .82); }
+
+/* ---------- 07 finale */
 .finale { display: flex; flex-direction: column; align-items: center; min-height: max(100svh, 660px); padding: max(9svh, 4rem) 1.25rem max(4svh, 1.5rem); text-align: center; }
 .finale-veil { position: absolute; inset: 0; background: linear-gradient(var(--color-midnight), rgb(16 9 5 / .1) 16% 52%, rgb(16 9 5 / .85) 68%, var(--color-midnight) 96%); }
 .finale > .logo, .vow, .farewell, .hosts { position: relative; z-index: 2; }
@@ -217,6 +237,9 @@ img { user-select: none; }
 .sound[data-on="false"] { opacity: .6; }
 @keyframes eq { from { transform: scaleY(.18); } to { transform: scaleY(.95); } }
 
+/* Phones: blending the full-screen dust with the whole page on every frame is costly, and looks the same without. */
+@media (max-width: 767px) { .dust { mix-blend-mode: normal; } }
+
 /* ---------- wide screens */
 @media (min-aspect-ratio: 1/1) {
   .gram { --w: max(59.2svh, 430px); }
@@ -233,7 +256,7 @@ img { user-select: none; }
   .en-congas { right: -2%; }
   .en-tabla { left: 25%; }
   .co-lead { inset: 0 20% 0; }
-  .co-band { left: -2%; width: 45%; }
+  .co-band { left: -4%; width: 54%; }
   .co-seniors { right: -5%; width: 49%; }
   .opening .logo, .hero-logo { top: 3svh; height: 34svh; }
   .hero-logo { height: 25svh; }
@@ -242,7 +265,7 @@ img { user-select: none; }
   .vow { font-size: clamp(2rem, 7.4svh, 4.2rem); }
   .hero-copy { bottom: max(11.4svh, 5.7rem); }
   .act { top: 17svh; }
-  .body { height: 66svh; }
+  .body { --h: 66svh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .artists { height: 520svh; }

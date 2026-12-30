@@ -8,7 +8,7 @@ const numerals = Playfair_Display({ subsets: ["latin"], weight: "500", variable:
 
 export const metadata: Metadata = {
   title: "සාජ්ජේ with වාද බයිලා · You Are Invited",
-  description: "An Evening of Music & Memories. 26 December 2026, 6:30 PM onwards, Wave Bolgoda.",
+  description: "An Evening of Music & Memories. 15 January 2027, 6:30 PM onwards, Wave Bolgoda.",
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { themeColor: "#100905", width: "device-width", initialScale: 1, viewportFit: "cover" };

@@ -69,7 +69,7 @@ export default function Water() {
       });
 
     const size = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1.2 : 1.5);
       cv.width = cv.clientWidth * dpr;
       cv.height = cv.clientHeight * dpr;
       gl.viewport(0, 0, cv.width, cv.height);

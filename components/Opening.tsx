@@ -20,7 +20,11 @@ export default function Opening({ assets, onBegin, onFinish }: Props) {
     () => {
       gsap.set(".waves", { "--amp": 0 });
       if (prefersStill()) return;
-      gsap.from(".stage", { opacity: 0, duration: 2.6, ease: "power2.out" });
+      // The stage fades in only once its picture is ready, so a slow connection never shows it popping in.
+      gsap.set(".stage", { opacity: 0 });
+      const base = root.current!.querySelector<HTMLImageElement>('[data-light="amb"]')!;
+      const stage = root.current!.querySelector(".stage");
+      void base.decode().catch(() => {}).then(() => gsap.to(stage, { opacity: 1, duration: 1.8, ease: "power2.out" }));
       gsap.from(".invite .ch", { opacity: 0, y: 14, duration: 1.4, stagger: 0.06, delay: 0.7, ease: "power3.out" });
       gsap.from(".enter", { opacity: 0, y: 16, duration: 1.4, delay: 1.6, ease: "power3.out" });
     },

@@ -14,7 +14,7 @@ export default function Atmosphere() {
     const cv = ref.current!;
     const c = cv.getContext("2d")!;
     const still = prefersStill();
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 768 ? 1.25 : 1.75);
     let W = 0, H = 0, raf = 0, last = 0, scroll = scrollY, pull = 0;
     let target: DOMRect | null = null;
 

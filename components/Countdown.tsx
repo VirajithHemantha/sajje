@@ -7,6 +7,7 @@ import { EVENT } from "@/lib/event";
 import { MOTION } from "@/lib/motion";
 import { Smoke } from "./Atmosphere";
 import Heading from "./Heading";
+import Pic from "./Pic";
 import SoundWaves from "./SoundWaves";
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -71,7 +72,7 @@ export default function Countdown() {
     <section ref={root} className="scene countdown">
       <div className="gram-back" aria-hidden />
       <div className="gram">
-        <img className="gram-plate" src="/stage/gramophone.webp" alt="" draggable={false} />
+        <Pic className="gram-plate" src="/stage/gramophone.webp" loading="lazy" />
         <SoundWaves className="gram-waves" lines={4} />
         <div className="gram-halo" aria-hidden />
         <div className="disc" aria-hidden>
@@ -81,7 +82,7 @@ export default function Countdown() {
         <div className="label" aria-hidden>
           <div className="flat">
             <div>
-              <img src="/stage/label.webp" alt="" draggable={false} />
+              <img src="/stage/label.webp" alt="" loading="lazy" draggable={false} />
             </div>
           </div>
         </div>
@@ -113,7 +114,7 @@ export default function Countdown() {
             </div>
           </div>
         )}
-        <img className="tonearm" src="/stage/tonearm.webp" alt="" draggable={false} />
+        <img className="tonearm" src="/stage/tonearm.webp" alt="" loading="lazy" draggable={false} />
       </div>
       <Smoke className="low" />
     </section>

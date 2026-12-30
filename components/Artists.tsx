@@ -9,6 +9,7 @@ import { Smoke } from "./Atmosphere";
 import Company from "./Company";
 import Heading from "./Heading";
 import Instruments, { INSTRUMENTS } from "./Instruments";
+import Pic from "./Pic";
 import ScrollCue from "./ScrollCue";
 import SoundWaves from "./SoundWaves";
 
@@ -142,7 +143,11 @@ export default function Artists() {
     <section ref={root} className="artists">
       <div className="artists-pin">
         <div className="wash" aria-hidden />
-        <img className="ghost" src="/stage/violin.webp" alt="" loading="lazy" />
+        <div className="ghosts" aria-hidden>
+          {["guitar", "violin", "congas", "tabla"].map((p) => (
+            <Pic key={p} className={`gh-${p}`} src={`/stage/${p}.webp`} loading="lazy" />
+          ))}
+        </div>
         <div className="solo-beam" aria-hidden />
         <SoundWaves className="artists-waves" lines={4} />
         <div className="pool" aria-hidden />
@@ -151,17 +156,17 @@ export default function Artists() {
 
         <div className="act act-lead">
           <div className="body" style={{ aspectRatio: "1141 / 1373" }}>
-            <img className="dim" src={LEAD.src} alt={LEAD.alt} loading="lazy" draggable={false} />
-            <img className="lit whole" src={LEAD.src} alt="" loading="lazy" draggable={false} />
+            <Pic className="dim" src={LEAD.src} alt={LEAD.alt} loading="lazy" />
+            <Pic className="lit whole" src={LEAD.src} loading="lazy" />
           </div>
           <Caption name={LEAD.name} role={LEAD.role} />
         </div>
 
         {TROUPES.map((g) => (
           <div key={g.id} className={`act act-${g.id}`}>
-            <div className="body" style={{ aspectRatio: `${g.width} / ${g.height}` }}>
-              <img className="dim" src={g.src} alt={g.alt} loading="lazy" draggable={false} />
-              <img className="lit" src={g.src} alt="" loading="lazy" draggable={false} />
+            <div className="body" style={{ aspectRatio: `${g.width} / ${g.height}`, "--ar": g.width / g.height } as React.CSSProperties}>
+              <Pic className="dim" src={g.src} alt={g.alt} loading="lazy" />
+              <Pic className="lit" src={g.src} loading="lazy" />
             </div>
             {g.artists.map((a, i) => (
               <Caption key={i} name={a.name} role={a.role} />

@@ -1,4 +1,5 @@
 import { LEAD, TROUPES } from "@/lib/artists";
+import Pic from "./Pic";
 
 /** Everyone together, layered in depth as on the event poster. */
 export default function Company({ lazy = false }: { lazy?: boolean }) {
@@ -6,11 +7,11 @@ export default function Company({ lazy = false }: { lazy?: boolean }) {
   return (
     <div className="company" role="img" aria-label="The artists of the evening">
       <div className="co co-lead">
-        <img src={LEAD.src} alt="" loading={load} draggable={false} />
+        <Pic src={LEAD.src} loading={load} fetchPriority="low" />
       </div>
       {TROUPES.map((t) => (
         <div key={t.id} className={`co co-${t.id}`}>
-          <img src={t.src} alt="" loading={load} draggable={false} />
+          <Pic src={t.src} loading={load} fetchPriority="low" />
         </div>
       ))}
     </div>

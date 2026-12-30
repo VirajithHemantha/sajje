@@ -29,7 +29,7 @@ export class Score {
   private keeper: HTMLAudioElement | null = null;
 
   constructor(url: string, private notify: (s: SoundState) => void) {
-    this.data = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+    this.data = fetch(url, { priority: "low" }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
   }
 
   /** Must be called from the guest's tap so browsers allow playback. */

@@ -77,7 +77,7 @@ export default function Venue({ assets }: { assets: EventAssets }) {
             Get Directions
           </a>
         </div>
-        <img className="byob venue-in" src="/assets/byob.webp" alt="BYOB: Bring Your Own Bottle" loading="lazy" width={496} height={492} />
+        <img className="byob venue-in" src="/assets/byob.webp" alt="BYOB: Bring Your Own Bottle" loading="lazy" width={248} height={246} />
       </div>
     </section>
   );

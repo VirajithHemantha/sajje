@@ -20,14 +20,15 @@ export const TROUPES: Troupe[] = [
   {
     id: "band",
     src: "/assets/cast/band.webp",
-    width: 1202,
-    height: 1183,
-    alt: "Four musicians with violin, guitar and drum",
+    width: 1510,
+    height: 1042,
+    alt: "Five musicians in brown leather jackets, two of them with guitars",
     artists: [
-      { at: [0.57, 0.23], role: "Violin" },
-      { at: [0.31, 0.22] },
-      { at: [0.22, 0.52], role: "Guitar" },
-      { at: [0.68, 0.58], role: "Percussion" },
+      { at: [0.285, 0.21], role: "Guitar" },
+      { at: [0.473, 0.17] },
+      { at: [0.685, 0.2], role: "Bass Guitar" },
+      { at: [0.57, 0.55] },
+      { at: [0.28, 0.56] },
     ],
   },
   {
