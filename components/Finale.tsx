@@ -31,7 +31,7 @@ export default function Finale({ assets }: { assets: EventAssets }) {
             0.9,
           )
           .fromTo(".farewell", { opacity: 0 }, { opacity: 1, duration: 1.8 }, 3.5)
-          .fromTo(".hosts", { opacity: 0 }, { opacity: 1, duration: 1.8 }, 4);
+          .fromTo(".hosts, .credit", { opacity: 0 }, { opacity: 1, duration: 1.8 }, 4);
       });
     },
     { scope: root },
@@ -57,6 +57,12 @@ export default function Finale({ assets }: { assets: EventAssets }) {
         <i aria-hidden />
         {assets.waveLogo ? <img src={assets.waveLogo} alt="WAVE" loading="lazy" /> : <span>WAVE</span>}
       </footer>
+      <p className="credit relative z-2 mt-6 font-sans text-xs tracking-wider text-royal">
+        Want a website like this? Create yours with{" "}
+        <a href="https://wa.me/94707819074" target="_blank" rel="noreferrer" className="text-champagne underline underline-offset-4 transition-colors hover:text-royal">
+          invitemint
+        </a>
+      </p>
     </section>
   );
 }
